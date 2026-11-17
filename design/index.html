@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navigateur — page de référence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="navigateur.css">
+</head>
+<body>
+<!--
+  Page de référence de l'accueil : barre latérale + barre de commande (⌘ T) + sélecteur de thème.
+  Tout le style vient de navigateur.css. Le script en bas ne fait que piloter les attributs data-*
+  et les variables --h1/--s1… : c'est exactement le contrat à reproduire dans l'app native.
+-->
+<div class="app" id="app" data-mode="clair" data-session="normale" data-space="etudes" data-points="2" data-style="grain" data-density="confort" data-radius="doux">
+  <div class="frame-wallpaper" aria-hidden="true">
+    <span style="left:-6%;top:8%;width:46%;height:60%;background:var(--wallpaper-1)"></span>
+    <span style="left:38%;top:46%;width:50%;height:64%;background:var(--wallpaper-2)"></span>
+    <span style="left:62%;top:-12%;width:44%;height:52%;background:var(--wallpaper-3)"></span>
+  </div>
+  <div class="frame-color" aria-hidden="true"></div>
+  <div class="frame-texture" aria-hidden="true"></div>
+
+  <aside class="sidebar" aria-label="Barre latérale">
+    <div class="toolbar">
+      <div class="traffic-lights" aria-hidden="true"><span></span><span></span><span></span></div>
+      <button class="icon-btn" aria-label="Masquer la barre latérale"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button>
+      <div style="flex:1"></div>
+      <button class="icon-btn" aria-label="Précédent" disabled><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="icon-btn" aria-label="Suivant" disabled><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button class="icon-btn" aria-label="Actualiser" disabled><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button>
+    </div>
+
+    <div class="url-field">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="color:var(--text-muted)"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <label for="url" class="sr-only">Rechercher ou saisir une adresse</label>
+      <input id="url" type="text" placeholder="Rechercher ou saisir une URL">
+      <button class="icon-btn" style="width:28px;height:28px" aria-label="uBlock Origin"><span class="monogram sm" style="background:#7A1F1F">uB</span></button>
+      <button class="icon-btn" style="width:28px;height:28px" aria-label="Bitwarden"><span class="monogram sm" style="background:#175DDC">Bw</span></button>
+      <button class="icon-btn" style="width:28px;height:28px" aria-label="Toutes les extensions"><svg viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M9 4h4v2a2 2 0 1 0 4 0V4h3v5h-2a2 2 0 1 0 0 4h2v7h-6v-2a2 2 0 1 0-4 0v2H4v-6h2a2 2 0 1 0 0-4H4V4h5z"/></svg></button>
+    </div>
+
+    <nav class="favorites" aria-label="Favoris">
+      <button class="fav" aria-label="GitHub"><span class="monogram" style="background:#24292F">GH</span></button>
+      <button class="fav" aria-label="YouTube"><span class="monogram" style="background:#D61F1F">YT</span></button>
+      <button class="fav" aria-label="Lichess"><span class="monogram" style="background:#3B3A36">Li</span></button>
+      <button class="fav" aria-label="Discord"><span class="monogram" style="background:#4752C4">Di</span></button>
+      <button class="fav" aria-label="Claude"><span class="monogram" style="background:#B85C3F">Cl</span></button>
+      <button class="fav" aria-label="Wikipédia"><span class="monogram" style="background:#E7E7E2;color:#111">W</span></button>
+      <button class="fav" aria-label="Panel Aegis"><span class="monogram" style="background:#0F766E">Pa</span></button>
+      <button class="fav" aria-label="Gmail"><span class="monogram" style="background:#A1281F">Gm</span></button>
+    </nav>
+
+    <section class="site-list" aria-label="Liste des sites">
+      <div class="section-label"><span id="space-label" style="flex:1">Études · Épinglés</span></div>
+
+      <div style="--folder: var(--folder-blue)">
+        <button class="folder-row" aria-expanded="true">
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path class="folder-back" d="M2.5 6.5a2 2 0 0 1 2-2h4.2l2 2h8.8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z"/><path class="folder-front" d="M2.5 9.5h19v8a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z"/></svg>
+          <span class="ellipsis" style="flex:1">Dev</span><span class="folder-badge">4</span>
+        </button>
+        <div class="folder-children">
+          <button class="child-row"><span class="monogram sm" style="background:#24292F">GH</span><span class="ellipsis">browser-swift — dépôt</span></button>
+          <button class="child-row"><span class="monogram sm" style="background:#1A73E8">Cr</span><span class="ellipsis">Chromium — Build sur macOS</span></button>
+          <button class="child-row"><span class="monogram sm" style="background:#B4580F">SO</span><span class="ellipsis">Stack Overflow — WKWebView</span></button>
+          <button class="child-row"><span class="monogram sm" style="background:#C8401E">Sw</span><span class="ellipsis">Swift Forums — SwiftUI</span></button>
+        </div>
+      </div>
+      <div style="--folder: var(--folder-amber)">
+        <button class="folder-row" aria-expanded="false">
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path class="folder-back" d="M2.5 6.5a2 2 0 0 1 2-2h4.2l2 2h8.8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z"/><path class="folder-front" d="M2.5 9.5h19v8a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z"/></svg>
+          <span class="ellipsis" style="flex:1">Cours — Réseaux</span><span class="folder-badge">4</span>
+        </button>
+      </div>
+      <div style="--folder: var(--folder-green)">
+        <button class="folder-row" aria-expanded="false">
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path class="folder-back" d="M2.5 6.5a2 2 0 0 1 2-2h4.2l2 2h8.8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z"/><path class="folder-front" d="M2.5 9.5h19v8a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z"/></svg>
+          <span class="ellipsis" style="flex:1">Échecs</span><span class="folder-badge">3</span>
+        </button>
+      </div>
+      <div style="--folder: var(--folder-pink)">
+        <button class="folder-row" aria-expanded="false">
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path class="folder-back" d="M2.5 6.5a2 2 0 0 1 2-2h4.2l2 2h8.8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z"/><path class="folder-front" d="M2.5 9.5h19v8a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z"/></svg>
+          <span class="ellipsis" style="flex:1">Shogunat</span><span class="folder-badge">3</span>
+        </button>
+      </div>
+
+      <div class="section-label" style="margin-top:6px">Aujourd'hui<span class="rule"></span></div>
+      <button class="tab-row"><span class="monogram sm" style="background:#B4580F">SO</span><span class="ellipsis">Swift — async/await et WKWebView</span></button>
+      <button class="tab-row"><span class="monogram sm" style="background:#E7E7E2;color:#111">W</span><span class="ellipsis">Adresse IPv6 — Wikipédia</span></button>
+      <button class="tab-row" style="color:var(--icon)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-ink)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span style="flex:1">Nouvel onglet</span><span class="cmd-hint">⌘ T</span></button>
+    </section>
+
+    <section class="theme-popover" id="picker" aria-labelledby="pk-title">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span aria-hidden="true" style="width:28px;height:28px;border-radius:8px;background:var(--frame)"></span>
+        <div style="flex:1;display:flex;flex-direction:column">
+          <h2 id="pk-title" style="margin:0;font-size:14px;font-weight:600">Thème de l'espace <span id="pk-space">Études</span></h2>
+          <span style="font-size:12px;color:var(--text-muted)">Chaque espace garde son propre thème</span>
+        </div>
+        <button class="icon-btn" data-action="close-picker" aria-label="Fermer le sélecteur de thème"><svg viewBox="0 0 24 24" style="width:15px;height:15px"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:22px">
+        <div style="flex:0 0 248px;display:flex;flex-direction:column;gap:14px">
+          <button class="wheel" id="wheel" style="align-self:center" aria-label="Roue chromatique. Flèches pour ajuster la couleur sélectionnée."></button>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="flex:1;font-size:12px;font-weight:600;color:var(--text-muted)">Couleurs (<span id="pt-count">2</span>/3)</span>
+            <span id="pt-swatches" style="display:flex;gap:8px"></span>
+            <button class="icon-btn btn-outline" style="width:28px;height:28px" data-action="add-point" aria-label="Ajouter une couleur"><svg viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M12 5v14M5 12h14"/></svg></button>
+            <button class="icon-btn btn-outline" style="width:28px;height:28px" data-action="remove-point" aria-label="Retirer la couleur sélectionnée"><svg viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M5 12h14"/></svg></button>
+          </div>
+          <div id="presets" role="group" aria-label="Couleurs prédéfinies" style="display:flex;justify-content:space-between"></div>
+          <div style="display:flex;align-items:center;gap:10px;height:34px;padding:0 12px;border-radius:10px;background:var(--surface-kbd)">
+            <span id="hex-dot" aria-hidden="true" style="width:14px;height:14px;border-radius:4px"></span>
+            <span id="hex" style="font-family:var(--font-mono);font-size:12.5px;font-weight:600"></span>
+            <span id="hsl" style="flex:1;text-align:right;font-size:12px;color:var(--text-muted)"></span>
+          </div>
+        </div>
+        <div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:14px">
+          <div class="segmented" role="group" aria-label="Mode" data-group="mode">
+            <button data-value="clair" aria-pressed="true">Clair</button>
+            <button data-value="auto" aria-pressed="false">Auto</button>
+            <button data-value="sombre" aria-pressed="false">Sombre</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <span style="font-size:12px;font-weight:600;color:var(--text-muted)">Style du cadre</span>
+            <div class="style-grid" role="group" aria-label="Style du cadre" data-group="style">
+              <button class="style-chip" data-value="lisse" aria-pressed="false"><span class="preview"><span></span></span><span style="font-size:12px;font-weight:600;text-align:center">Lisse</span></button>
+              <button class="style-chip" data-value="grain" aria-pressed="true"><span class="preview"><span class="texture-grain" style="opacity:.6"></span></span><span style="font-size:12px;font-weight:600;text-align:center">Granulé</span></button>
+              <button class="style-chip" data-value="papier" aria-pressed="false"><span class="preview"><span class="texture-papier" style="opacity:.55"></span></span><span style="font-size:12px;font-weight:600;text-align:center">Papier</span></button>
+              <button class="style-chip" data-value="pointille" aria-pressed="false"><span class="preview"><span class="texture-pointille" style="opacity:.2"></span></span><span style="font-size:12px;font-weight:600;text-align:center">Pointillé</span></button>
+              <button class="style-chip" data-value="quadrillage" aria-pressed="false"><span class="preview"><span class="texture-quadrillage" style="opacity:.12"></span></span><span style="font-size:12px;font-weight:600;text-align:center">Quadrillage</span></button>
+              <button class="style-chip" data-value="hachures" aria-pressed="false"><span class="preview"><span class="texture-hachures" style="opacity:.14"></span></span><span style="font-size:12px;font-weight:600;text-align:center">Hachures</span></button>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;justify-content:space-between"><label for="tex-amt" style="font-size:12px;font-weight:600;color:var(--text-muted)">Intensité du motif</label><span id="tex-val" style="font-size:12px;color:var(--text-muted)">45 %</span></div>
+            <input id="tex-amt" class="range" type="range" min="0" max="100" value="45">
+          </div>
+          <div style="display:flex;flex-direction:column;gap:4px;padding-top:10px;border-top:1px solid var(--line)">
+            <button class="toggle" data-action="translucent" aria-pressed="false">
+              <span style="flex:1;display:flex;flex-direction:column"><span style="font-weight:600;font-size:13px">Cadre translucide</span><span style="font-size:12px;color:var(--text-muted)">Le fond d'écran transparaît, flouté</span></span>
+              <span class="track" aria-hidden="true"><span class="knob"></span></span>
+            </button>
+            <div style="display:flex;align-items:center;gap:12px;min-height:40px">
+              <span style="flex:1;font-weight:600;font-size:13px">Densité</span>
+              <div class="segmented" role="group" aria-label="Densité" data-group="density" style="flex:0 0 auto">
+                <button data-value="confort" aria-pressed="true">Confortable</button>
+                <button data-value="compact" aria-pressed="false">Compacte</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="space-bar">
+      <button class="space-btn" data-space="perso" aria-pressed="false" aria-label="Espace Perso"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button>
+      <button class="space-btn" data-space="etudes" aria-pressed="true" aria-label="Espace Études"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4zM5 16a4 4 0 0 1 4-4h10"/></svg></button>
+      <button class="space-btn" data-space="dev" aria-pressed="false" aria-label="Espace Dev"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg></button>
+      <div style="flex:1"></div>
+      <button class="space-btn" data-action="toggle-picker" aria-pressed="true" aria-label="Thème de l'espace"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-2 0-.6-.2-1-.5-1.4-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.2-4-7.5-9-7.5z"/></svg></button>
+      <button class="space-btn" data-action="toggle-private" aria-pressed="false" aria-label="Session privée"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10c0-1.5 1-3 3-3h12c2 0 3 1.5 3 3 0 4-2.5 6-5 6-1.6 0-2.5-1.5-4-1.5S9.6 16 8 16c-2.5 0-5-2-5-6z"/></svg></button>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="cmdbar" role="dialog" aria-label="Barre de commande">
+      <div class="cmdbar-head">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="color:var(--text-muted)"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <label for="cmd" class="sr-only">Rechercher, ouvrir ou lancer une commande</label>
+        <input id="cmd" type="text" placeholder="Rechercher, ouvrir ou lancer une commande…">
+        <span class="kbd">⌘ T</span>
+      </div>
+      <div class="cmdbar-list" id="cmd-list"></div>
+      <div class="cmdbar-foot"><span>↑ ↓ naviguer</span><span>↵ ouvrir</span><span>⇥ plus d'actions</span><div style="flex:1"></div><span id="cmd-status">Changer le raccourci dans Réglages</span></div>
+    </div>
+  </main>
+</div>
+
+<script>
+(function () {
+  var app = document.getElementById("app");
+  var R = 118, RIN = 112;
+
+  /* Un thème par espace : 1 à 3 points (teinte, saturation), mode, style, intensité */
+  var spaces = {
+    perso:  { name: "Perso",  pts: [{ h: 22, s: 78 }], sel: 0, mode: "clair", style: "papier", amt: 50 },
+    etudes: { name: "Études", pts: [{ h: 230, s: 72 }, { h: 280, s: 58 }], sel: 0, mode: "clair", style: "grain", amt: 45 },
+    dev:    { name: "Dev",    pts: [{ h: 150, s: 55 }], sel: 0, mode: "sombre", style: "quadrillage", amt: 40 }
+  };
+  var active = "etudes";
+  var presets = [[230, 72, "Indigo"], [265, 70, "Violet"], [315, 68, "Magenta"], [10, 75, "Corail"], [38, 85, "Ambre"], [145, 60, "Vert"], [180, 70, "Sarcelle"], [205, 78, "Ciel"], [220, 6, "Graphite"]];
+
+  function hex(h, s, l) {
+    s /= 100; l /= 100;
+    var k = function (n) { return (n + h / 30) % 12; }, a = s * Math.min(l, 1 - l);
+    var f = function (n) { return l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1))); };
+    var t = function (x) { return ("0" + Math.round(x * 255).toString(16)).slice(-2); };
+    return ("#" + t(f(0)) + t(f(8)) + t(f(4))).toUpperCase();
+  }
+  function lum(c) {
+    return [1, 3, 5].map(function (i) { var v = parseInt(c.substr(i, 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); })
+      .reduce(function (acc, v, i) { return acc + v * [0.2126, 0.7152, 0.0722][i]; }, 0);
+  }
+  function colorOf(p, dark) { return hex(p.h, Math.round(p.s * 0.9 + 4), dark ? 64 : 54); }
+
+  function apply() {
+    var sp = spaces[active];
+    var priv = app.dataset.session === "prive";
+    var dark = sp.mode === "sombre";
+    app.dataset.space = active;
+    app.dataset.mode = sp.mode === "auto" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "sombre" : "clair") : sp.mode;
+    app.dataset.style = sp.style;
+    app.dataset.points = String(sp.pts.length);
+    sp.pts.forEach(function (p, i) { app.style.setProperty("--h" + (i + 1), p.h); app.style.setProperty("--s" + (i + 1), p.s); });
+    app.style.setProperty("--texture-amount", sp.amt / 100);
+    var acc = colorOf(sp.pts[0], dark);
+    if (!priv) app.style.setProperty("--on-accent", lum(acc) > 0.32 ? "#111216" : "#FFFFFF");
+
+    document.getElementById("space-label").textContent = (priv ? "Session privée" : sp.name) + " · Épinglés";
+    document.getElementById("pk-space").textContent = sp.name;
+    document.querySelectorAll(".space-btn[data-space]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.space === active)); });
+    setGroup("mode", sp.mode); setGroup("style", sp.style);
+    document.getElementById("tex-amt").value = sp.amt;
+    document.getElementById("tex-val").textContent = sp.amt + " %";
+
+    var wheel = document.getElementById("wheel");
+    wheel.innerHTML = "";
+    sp.pts.forEach(function (p, i) {
+      var r = p.h * Math.PI / 180, d = (p.s / 100) * RIN;
+      var el = document.createElement("span");
+      el.className = "wheel-handle" + (i === sp.sel ? " is-selected" : "");
+      el.style.left = (R + d * Math.sin(r)) + "px";
+      el.style.top = (R - d * Math.cos(r)) + "px";
+      el.style.background = colorOf(p, dark);
+      wheel.appendChild(el);
+    });
+    var sw = document.getElementById("pt-swatches");
+    sw.innerHTML = "";
+    sp.pts.forEach(function (p, i) {
+      var b = document.createElement("button");
+      b.className = "swatch"; b.style.background = colorOf(p, dark);
+      b.setAttribute("aria-pressed", String(i === sp.sel)); b.setAttribute("aria-label", "Couleur " + (i + 1));
+      b.onclick = function () { sp.sel = i; apply(); };
+      sw.appendChild(b);
+    });
+    document.getElementById("pt-count").textContent = sp.pts.length;
+    var sel = sp.pts[sp.sel], selHex = colorOf(sel, dark);
+    document.getElementById("hex").textContent = selHex;
+    document.getElementById("hex-dot").style.background = selHex;
+    document.getElementById("hsl").textContent = "Teinte " + sel.h + "° · Sat. " + sel.s + " %";
+    var pr = document.getElementById("presets");
+    pr.innerHTML = "";
+    presets.forEach(function (p) {
+      var b = document.createElement("button");
+      b.className = "swatch"; b.style.width = b.style.height = "22px";
+      b.style.background = colorOf({ h: p[0], s: p[1] }, dark); b.setAttribute("aria-label", p[2]);
+      b.onclick = function () { sp.pts[sp.sel] = { h: p[0], s: p[1] }; apply(); };
+      pr.appendChild(b);
+    });
+  }
+  function setGroup(name, value) {
+    document.querySelectorAll('[data-group="' + name + '"] [data-value]').forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.value === value)); });
+  }
+
+  /* Roue : angle depuis le haut (sens horaire) = teinte ; distance au centre = saturation */
+  var wheel = document.getElementById("wheel"), dragging = false;
+  function fromPointer(e, pick) {
+    var sp = spaces[active], r = wheel.getBoundingClientRect(), scale = r.width / (2 * R);
+    var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+    if (pick) {
+      var best = -1, bestD = 22 * scale;
+      sp.pts.forEach(function (p, i) {
+        var a = p.h * Math.PI / 180, d = (p.s / 100) * RIN * scale;
+        var dd = Math.hypot(dx - d * Math.sin(a), dy + d * Math.cos(a));
+        if (dd < bestD) { bestD = dd; best = i; }
+      });
+      if (best >= 0) sp.sel = best;
+    }
+    var ang = Math.atan2(dx, -dy) * 180 / Math.PI; if (ang < 0) ang += 360;
+    sp.pts[sp.sel] = { h: Math.round(ang), s: Math.round(Math.min(1, Math.hypot(dx, dy) / (RIN * scale)) * 100) };
+    apply();
+  }
+  wheel.addEventListener("pointerdown", function (e) { dragging = true; wheel.setPointerCapture(e.pointerId); fromPointer(e, true); });
+  wheel.addEventListener("pointermove", function (e) { if (dragging) fromPointer(e, false); });
+  wheel.addEventListener("pointerup", function () { dragging = false; });
+  wheel.addEventListener("keydown", function (e) {
+    var sp = spaces[active], p = sp.pts[sp.sel];
+    var map = { ArrowRight: [5, 0], ArrowLeft: [-5, 0], ArrowUp: [0, 5], ArrowDown: [0, -5] };
+    if (!map[e.key]) return;
+    e.preventDefault();
+    p.h = (p.h + map[e.key][0] + 360) % 360; p.s = Math.max(0, Math.min(100, p.s + map[e.key][1]));
+    apply();
+  });
+
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("button"); if (!t) return;
+    var sp = spaces[active], group = t.parentElement && t.parentElement.dataset.group;
+    if (t.dataset.space) { active = t.dataset.space; apply(); return; }
+    if (group === "mode") { sp.mode = t.dataset.value; apply(); return; }
+    if (group === "style") { sp.style = t.dataset.value; apply(); return; }
+    if (group === "density") { app.dataset.density = t.dataset.value; setGroup("density", t.dataset.value); return; }
+    switch (t.dataset.action) {
+      case "add-point": if (sp.pts.length < 3) { var l = sp.pts[sp.pts.length - 1]; sp.pts.push({ h: (l.h + 50) % 360, s: Math.max(40, l.s) }); sp.sel = sp.pts.length - 1; apply(); } break;
+      case "remove-point": if (sp.pts.length > 1) { sp.pts.splice(sp.sel, 1); sp.sel = 0; apply(); } break;
+      case "translucent": var on = t.getAttribute("aria-pressed") !== "true"; t.setAttribute("aria-pressed", String(on)); app.toggleAttribute("data-translucent", on); break;
+      case "toggle-picker": case "close-picker":
+        var pk = document.getElementById("picker"), show = pk.hidden;
+        pk.hidden = !show; document.querySelector('[data-action="toggle-picker"]').setAttribute("aria-pressed", String(show)); break;
+      case "toggle-private":
+        var priv = app.dataset.session !== "prive";
+        app.dataset.session = priv ? "prive" : "normale"; t.setAttribute("aria-pressed", String(priv));
+        document.getElementById("cmd").placeholder = priv ? "Recherche privée, adresse .onion ou commande…" : "Rechercher, ouvrir ou lancer une commande…";
+        document.getElementById("cmd-status").textContent = priv ? "Connecté via Tor · France → Allemagne → Pays-Bas" : "Changer le raccourci dans Réglages";
+        apply(); break;
+    }
+  });
+  document.getElementById("tex-amt").addEventListener("input", function (e) { spaces[active].amt = Number(e.target.value); apply(); });
+
+  /* Barre de commande : filtrage simple, premier résultat sélectionné */
+  var ICON = {
+    gear: "M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM12 2.5v3M12 18.5v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M2.5 12h3M18.5 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1",
+    down: "M12 4v11M7 10l5 5 5-5M5 20h14", easel: "M4 4h16v11H4zM8 20l4-5 4 5M9 8h3M9 11h6",
+    palette: "M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-2 0-.6-.2-1-.5-1.4-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.2-4-7.5-9-7.5z",
+    split: "M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM12 4v16",
+    mask: "M3 10c0-1.5 1-3 3-3h12c2 0 3 1.5 3 3 0 4-2.5 6-5 6-1.6 0-2.5-1.5-4-1.5S9.6 16 8 16c-2.5 0-5-2-5-6z",
+    archive: "M3 5h18v4H3zM5 9v10h14V9M10 13h4", globe: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM3 12h18"
+  };
+  var commands = [
+    ["Actions", "gear", "Ouvrir les paramètres", "⌘ ,"], ["Actions", "down", "Téléchargements", "⌘ ⇧ J"],
+    ["Actions", "easel", "Nouveau tableau créatif", "⌘ ⇧ E"], ["Actions", "palette", "Changer le thème de l'espace", "⌘ ⇧ K"],
+    ["Actions", "split", "Diviser l'écran", "⌃ ⇧ ="], ["Actions", "mask", "Nouvelle session privée", "⌘ ⇧ N"],
+    ["Actions", "archive", "Onglets archivés", "Bibliothèque"]
+  ];
+  function renderCmd() {
+    var q = document.getElementById("cmd").value.trim().toLowerCase();
+    var items = commands.filter(function (c) { return !q || c[2].toLowerCase().indexOf(q) !== -1; });
+    if (!items.length) items = [["Web", "globe", "Rechercher « " + q + " » sur le web", "↵"]];
+    var list = document.getElementById("cmd-list"), html = "", last = "";
+    items.forEach(function (c, i) {
+      if (c[0] !== last) { html += '<div class="cmd-group-title">' + c[0] + "</div>"; last = c[0]; }
+      html += '<a href="#" class="cmd-item" aria-selected="' + (i === 0) + '"><span class="cmd-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="' + ICON[c[1]] + '"/></svg></span><span class="ellipsis" style="flex:1;font-weight:500">' + c[2].replace(/</g, "&lt;") + '</span><span class="cmd-hint">' + c[3] + (i === 0 ? "  ↵" : "") + "</span></a>";
+    });
+    list.innerHTML = html;
+  }
+  document.getElementById("cmd").addEventListener("input", renderCmd);
+
+  apply();
+  renderCmd();
+})();
+</script>
+</body>
+</html>

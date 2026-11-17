@@ -1,0 +1,9 @@
+# Compilation (inclut le framework Chromium téléchargé et le bundle .app)
+/target/
+
+# macOS
+.DS_Store
+
+# Fichiers temporaires
+*.tmp
+*.swp
